@@ -1,0 +1,1868 @@
+{
+ "comida": {
+  "nombre": "Comida y bebida",
+  "emoji": "🌮",
+  "palabras": [
+   [
+    "Taco",
+    "Salsa verde"
+   ],
+   [
+    "Pozole",
+    "Septiembre"
+   ],
+   [
+    "Tamal",
+    "Hoja"
+   ],
+   [
+    "Churro",
+    "Feria"
+   ],
+   [
+    "Enchiladas",
+    "Enrollado"
+   ],
+   [
+    "Quesadilla",
+    "Comal"
+   ],
+   [
+    "Chilaquiles",
+    "Tortilla de ayer"
+   ],
+   [
+    "Mole",
+    "Ajonjolí"
+   ],
+   [
+    "Menudo",
+    "Domingo"
+   ],
+   [
+    "Barbacoa",
+    "Hoyo"
+   ],
+   [
+    "Carnitas",
+    "Cazo"
+   ],
+   [
+    "Cochinita pibil",
+    "Naranja agria"
+   ],
+   [
+    "Birria",
+    "Consomé"
+   ],
+   [
+    "Sopes",
+    "Masa gruesa"
+   ],
+   [
+    "Gorditas",
+    "Chicharrón prensado"
+   ],
+   [
+    "Tlacoyo",
+    "Ovalado"
+   ],
+   [
+    "Tostada",
+    "Crujiente"
+   ],
+   [
+    "Pambazo",
+    "Manos rojas"
+   ],
+   [
+    "Torta",
+    "Lonchera"
+   ],
+   [
+    "Guajolota",
+    "Doble carbohidrato"
+   ],
+   [
+    "Atole",
+    "Taza humeante"
+   ],
+   [
+    "Champurrado",
+    "Molinillo"
+   ],
+   [
+    "Elote",
+    "Mayonesa"
+   ],
+   [
+    "Esquite",
+    "Vasito"
+   ],
+   [
+    "Chiles en nogada",
+    "Tricolor"
+   ],
+   [
+    "Guacamole",
+    "Aplastar"
+   ],
+   [
+    "Frijoles",
+    "Olla de barro"
+   ],
+   [
+    "Sopa de fideo",
+    "Primer tiempo"
+   ],
+   [
+    "Sopa azteca",
+    "Pasilla"
+   ],
+   [
+    "Caldo de pollo",
+    "Gripa"
+   ],
+   [
+    "Burrito",
+    "Frontera"
+   ],
+   [
+    "Flautas",
+    "Crema y lechuga"
+   ],
+   [
+    "Chicharrón",
+    "Truena"
+   ],
+   [
+    "Tlayuda",
+    "Oaxaca"
+   ],
+   [
+    "Chapulines",
+    "Patitas"
+   ],
+   [
+    "Huevos rancheros",
+    "Sartén"
+   ],
+   [
+    "Molletes",
+    "Gratinado"
+   ],
+   [
+    "Tinga",
+    "Deshebrado"
+   ],
+   [
+    "Picadillo",
+    "Papa y zanahoria"
+   ],
+   [
+    "Albóndigas",
+    "Bolitas"
+   ],
+   [
+    "Pastes",
+    "Mineros"
+   ],
+   [
+    "Cemita",
+    "Puebla"
+   ],
+   [
+    "Cabrito",
+    "Monterrey"
+   ],
+   [
+    "Mixiote",
+    "Bolsita amarrada"
+   ],
+   [
+    "Rajas con crema",
+    "Tiritas verdes"
+   ],
+   [
+    "Cecina",
+    "Salada y delgada"
+   ],
+   [
+    "Arrachera",
+    "Marinada"
+   ],
+   [
+    "Carne asada",
+    "Carbón"
+   ],
+   [
+    "Bistec",
+    "Ablandar"
+   ],
+   [
+    "Milanesa",
+    "Pan molido"
+   ],
+   [
+    "Pollo rostizado",
+    "Domingo"
+   ],
+   [
+    "Alitas",
+    "Partido de futbol"
+   ],
+   [
+    "Costillas",
+    "Chuparse los dedos"
+   ],
+   [
+    "Chorizo",
+    "Toluca"
+   ],
+   [
+    "Jamón",
+    "Pierna"
+   ],
+   [
+    "Salchicha",
+    "Perro largo"
+   ],
+   [
+    "Tocino",
+    "Chisporroteo"
+   ],
+   [
+    "Queso Oaxaca",
+    "Hebras"
+   ],
+   [
+    "Huitlacoche",
+    "Manjar feo"
+   ],
+   [
+    "Ceviche",
+    "Cocido sin fuego"
+   ],
+   [
+    "Camarón",
+    "Bigotes"
+   ],
+   [
+    "Pulpo",
+    "Ocho"
+   ],
+   [
+    "Pescado",
+    "Viernes"
+   ],
+   [
+    "Atún",
+    "Lata"
+   ],
+   [
+    "Sardinas",
+    "Apretados"
+   ],
+   [
+    "Salmón",
+    "Contracorriente"
+   ],
+   [
+    "Langosta",
+    "Tenazas"
+   ],
+   [
+    "Lentejas",
+    "Monedas"
+   ],
+   [
+    "Coditos",
+    "Mayonesa"
+   ],
+   [
+    "Puré de papa",
+    "Sin dientes"
+   ],
+   [
+    "Pizza",
+    "Repartidor"
+   ],
+   [
+    "Hamburguesa",
+    "Pepinillos"
+   ],
+   [
+    "Hot dog",
+    "Estadio"
+   ],
+   [
+    "Sushi",
+    "Palillos"
+   ],
+   [
+    "Espagueti",
+    "Enredado"
+   ],
+   [
+    "Lasaña",
+    "Capas"
+   ],
+   [
+    "Ensalada",
+    "Aderezo"
+   ],
+   [
+    "Sándwich",
+    "Recreo"
+   ],
+   [
+    "Hot cakes",
+    "Torre"
+   ],
+   [
+    "Waffles",
+    "Cuadritos"
+   ],
+   [
+    "Crepas",
+    "Dulce o salado"
+   ],
+   [
+    "Cereal",
+    "Tazón"
+   ],
+   [
+    "Avena",
+    "Caballo"
+   ],
+   [
+    "Yogur",
+    "Cuchara chiquita"
+   ],
+   [
+    "Granola",
+    "Excursión"
+   ],
+   [
+    "Biónico",
+    "Fruta con crema"
+   ],
+   [
+    "Papas fritas",
+    "Cátsup"
+   ],
+   [
+    "Nachos",
+    "Queso derretido"
+   ],
+   [
+    "Palomitas",
+    "Microondas"
+   ],
+   [
+    "Jícama",
+    "Chile y limón"
+   ],
+   [
+    "Pepino",
+    "Ojos"
+   ],
+   [
+    "Zanahoria",
+    "Vista"
+   ],
+   [
+    "Aguacate",
+    "Michoacán"
+   ],
+   [
+    "Jitomate",
+    "Abucheo"
+   ],
+   [
+    "Cebolla",
+    "Lágrimas"
+   ],
+   [
+    "Ajo",
+    "Vampiro"
+   ],
+   [
+    "Jalapeño",
+    "Sudor"
+   ],
+   [
+    "Habanero",
+    "Yucatán"
+   ],
+   [
+    "Chipotle",
+    "Ahumado"
+   ],
+   [
+    "Camote",
+    "Silbato"
+   ],
+   [
+    "Calabaza",
+    "Carruaje"
+   ],
+   [
+    "Brócoli",
+    "Arbolito"
+   ],
+   [
+    "Lechuga",
+    "Tortuga"
+   ],
+   [
+    "Espinaca",
+    "Músculos"
+   ],
+   [
+    "Ejote",
+    "Hilito"
+   ],
+   [
+    "Champiñón",
+    "Sombrerito"
+   ],
+   [
+    "Betabel",
+    "Mancha morada"
+   ],
+   [
+    "Chayote",
+    "Insípido"
+   ],
+   [
+    "Rábano",
+    "Rojito por fuera"
+   ],
+   [
+    "Cilantro",
+    "Ramito verde"
+   ],
+   [
+    "Nopal",
+    "Escudo"
+   ],
+   [
+    "Apio",
+    "Tallo"
+   ],
+   [
+    "Coliflor",
+    "Cerebro"
+   ],
+   [
+    "Pimiento morrón",
+    "Semáforo"
+   ],
+   [
+    "Chícharos",
+    "Princesa"
+   ],
+   [
+    "Mango",
+    "Palito"
+   ],
+   [
+    "Papaya",
+    "Pulpa anaranjada"
+   ],
+   [
+    "Sandía",
+    "Escupir semillas"
+   ],
+   [
+    "Plátano",
+    "Resbalón"
+   ],
+   [
+    "Manzana",
+    "Maestra"
+   ],
+   [
+    "Pera",
+    "Guante de box"
+   ],
+   [
+    "Fresa",
+    "Pecas"
+   ],
+   [
+    "Piña",
+    "Corona"
+   ],
+   [
+    "Coco",
+    "Peludo"
+   ],
+   [
+    "Mamey",
+    "Hueso grande"
+   ],
+   [
+    "Guayaba",
+    "Olor dulce"
+   ],
+   [
+    "Limón",
+    "Cara chupada"
+   ],
+   [
+    "Naranja",
+    "Exprimidor"
+   ],
+   [
+    "Mandarina",
+    "Piñata"
+   ],
+   [
+    "Toronja",
+    "Amarga"
+   ],
+   [
+    "Tuna",
+    "Espinitas"
+   ],
+   [
+    "Pitahaya",
+    "Fucsia"
+   ],
+   [
+    "Melón",
+    "Cáscara rugosa"
+   ],
+   [
+    "Durazno",
+    "Pelusa"
+   ],
+   [
+    "Ciruela",
+    "Morado oscuro"
+   ],
+   [
+    "Cereza",
+    "Rabito"
+   ],
+   [
+    "Kiwi",
+    "Pájaro"
+   ],
+   [
+    "Granada",
+    "Joyitas rojas"
+   ],
+   [
+    "Tejocote",
+    "Bolita amarilla"
+   ],
+   [
+    "Tamarindo",
+    "Vaina café"
+   ],
+   [
+    "Zarzamora",
+    "Arbusto"
+   ],
+   [
+    "Lima",
+    "Uñas"
+   ],
+   [
+    "Guanábana",
+    "Espinas suaves"
+   ],
+   [
+    "Nuez",
+    "Ardilla"
+   ],
+   [
+    "Pasitas",
+    "Arrugadas"
+   ],
+   [
+    "Cacahuates",
+    "Circo"
+   ],
+   [
+    "Pepitas",
+    "Pelar con dientes"
+   ],
+   [
+    "Pistache",
+    "Cáscara abierta"
+   ],
+   [
+    "Cacao",
+    "Moneda antigua"
+   ],
+   [
+    "Totopos",
+    "Triangulitos"
+   ],
+   [
+    "Duritos",
+    "Rueditas"
+   ],
+   [
+    "Cueritos",
+    "Vinagre"
+   ],
+   [
+    "Gomitas",
+    "Masticable"
+   ],
+   [
+    "Chicle",
+    "Bajo el pupitre"
+   ],
+   [
+    "Algodón de azúcar",
+    "Esponjoso"
+   ],
+   [
+    "Chamoy",
+    "Agridulce"
+   ],
+   [
+    "Mangonada",
+    "Escarchado"
+   ],
+   [
+    "Palanqueta",
+    "Rompe dientes"
+   ],
+   [
+    "Muégano",
+    "Pegaditos"
+   ],
+   [
+    "Alegría",
+    "Semillitas"
+   ],
+   [
+    "Obleas",
+    "Papel"
+   ],
+   [
+    "Mazapán",
+    "Envoltura"
+   ],
+   [
+    "Cocada",
+    "Vendedor de playa"
+   ],
+   [
+    "Ate",
+    "Queso"
+   ],
+   [
+    "Cajeta",
+    "Cabra"
+   ],
+   [
+    "Merengue",
+    "Nube"
+   ],
+   [
+    "Bombones",
+    "Fogata"
+   ],
+   [
+    "Chocolate",
+    "San Valentín"
+   ],
+   [
+    "Paleta de hielo",
+    "Carrito"
+   ],
+   [
+    "Raspado",
+    "Jarabe"
+   ],
+   [
+    "Helado",
+    "Se derrite"
+   ],
+   [
+    "Banderilla",
+    "Feria"
+   ],
+   [
+    "Flan",
+    "Tiembla"
+   ],
+   [
+    "Gelatina",
+    "Hospital"
+   ],
+   [
+    "Arroz con leche",
+    "Canela"
+   ],
+   [
+    "Pastel",
+    "Mordida"
+   ],
+   [
+    "Pay",
+    "Galleta molida"
+   ],
+   [
+    "Brownie",
+    "Bandeja"
+   ],
+   [
+    "Tres leches",
+    "Empapado"
+   ],
+   [
+    "Panqué",
+    "Molde rectangular"
+   ],
+   [
+    "Capirotada",
+    "Cuaresma"
+   ],
+   [
+    "Carlota",
+    "Sin horno"
+   ],
+   [
+    "Concha",
+    "Merienda"
+   ],
+   [
+    "Bolillo",
+    "Susto"
+   ],
+   [
+    "Telera",
+    "Pinzas y charola"
+   ],
+   [
+    "Oreja",
+    "Caramelizado"
+   ],
+   [
+    "Polvorón",
+    "Se desmorona"
+   ],
+   [
+    "Dona",
+    "Agujero"
+   ],
+   [
+    "Mantecada",
+    "Capacillo"
+   ],
+   [
+    "Empanada",
+    "Dobladita"
+   ],
+   [
+    "Cuerno",
+    "Media luna"
+   ],
+   [
+    "Marranito",
+    "Piloncillo"
+   ],
+   [
+    "Pan de caja",
+    "Rebanada"
+   ],
+   [
+    "Galletas",
+    "Frasco"
+   ],
+   [
+    "Tortilla",
+    "Kilo"
+   ],
+   [
+    "Miel",
+    "Oso"
+   ],
+   [
+    "Azúcar",
+    "Hormigas"
+   ],
+   [
+    "Sal",
+    "Mala suerte"
+   ],
+   [
+    "Pimienta",
+    "Estornudo"
+   ],
+   [
+    "Vainilla",
+    "Papantla"
+   ],
+   [
+    "Aceite",
+    "Salpicar"
+   ],
+   [
+    "Mermelada",
+    "Pan tostado"
+   ],
+   [
+    "Mantequilla",
+    "Resbaloso"
+   ],
+   [
+    "Agua de jamaica",
+    "Flor seca"
+   ],
+   [
+    "Horchata",
+    "Vitrolero"
+   ],
+   [
+    "Limonada",
+    "Chía"
+   ],
+   [
+    "Café",
+    "Desvelo"
+   ],
+   [
+    "Té",
+    "Remedio de abuela"
+   ],
+   [
+    "Leche",
+    "Bigote blanco"
+   ],
+   [
+    "Licuado",
+    "Zumbido"
+   ],
+   [
+    "Refresco",
+    "Burbujas"
+   ],
+   [
+    "Agua mineral",
+    "Panza revuelta"
+   ],
+   [
+    "Tepache",
+    "Fermentado"
+   ],
+   [
+    "Tequila",
+    "Caballito"
+   ],
+   [
+    "Pulque",
+    "Hidalgo"
+   ],
+   [
+    "Rompope",
+    "Convento"
+   ],
+   [
+    "Malteada",
+    "Fuente de sodas"
+   ],
+   [
+    "Jugo verde",
+    "Dieta"
+   ],
+   [
+    "Higo",
+    "Árbol de patio"
+   ],
+   [
+    "Caramelo",
+    "Dentista"
+   ],
+   [
+    "Garnachas",
+    "Antojo de noche"
+   ],
+   [
+    "Machaca",
+    "Sonora"
+   ],
+   [
+    "Verdolagas",
+    "Hojitas gorditas"
+   ],
+   [
+    "Mostaza",
+    "Semillita amarilla"
+   ]
+  ]
+ },
+ "fiestas": {
+  "nombre": "Fiestas y tradiciones",
+  "emoji": "🎉",
+  "palabras": [
+   [
+    "Rosca de Reyes",
+    "Suerte al cortar"
+   ],
+   [
+    "Pan de muerto",
+    "Huesitos"
+   ],
+   [
+    "Ponche",
+    "Caña"
+   ],
+   [
+    "Romeritos",
+    "Cena del 24"
+   ],
+   [
+    "Bacalao",
+    "Remojo"
+   ],
+   [
+    "Buñuelos",
+    "Plato roto"
+   ],
+   [
+    "Calaverita de azúcar",
+    "Glaseado"
+   ],
+   [
+    "Doce uvas",
+    "Deseos"
+   ],
+   [
+    "Pavo",
+    "Noviembre"
+   ],
+   [
+    "Sidra",
+    "Corcho"
+   ],
+   [
+    "Colación",
+    "Dulces duros"
+   ],
+   [
+    "Piñata",
+    "Venda"
+   ],
+   [
+    "Nacimiento",
+    "Figuritas de barro"
+   ],
+   [
+    "Árbol de Navidad",
+    "Olor a bosque"
+   ],
+   [
+    "Esfera",
+    "Frágil"
+   ],
+   [
+    "Santa Claus",
+    "Lista"
+   ],
+   [
+    "Reyes Magos",
+    "Oriente"
+   ],
+   [
+    "Villancicos",
+    "Coro"
+   ],
+   [
+    "Cascabeles",
+    "Collar de gato"
+   ],
+   [
+    "Nochebuena",
+    "Hojas rojas"
+   ],
+   [
+    "Trineo",
+    "Cuesta abajo"
+   ],
+   [
+    "Reno",
+    "Nariz roja"
+   ],
+   [
+    "Duende",
+    "Taller"
+   ],
+   [
+    "Muñeco de nieve",
+    "Bufanda"
+   ],
+   [
+    "Carta a Santa",
+    "Portarse bien"
+   ],
+   [
+    "Intercambio",
+    "Sorteo"
+   ],
+   [
+    "Aguinaldo",
+    "Quincena"
+   ],
+   [
+    "Escarcha",
+    "Brillitos"
+   ],
+   [
+    "Series de luces",
+    "Enredo"
+   ],
+   [
+    "Pastorela",
+    "Teatro escolar"
+   ],
+   [
+    "Niño Dios",
+    "Pañales"
+   ],
+   [
+    "Ángel",
+    "Nube"
+   ],
+   [
+    "Peregrinos",
+    "Tocar puertas"
+   ],
+   [
+    "Luces de bengala",
+    "Trazos brillantes"
+   ],
+   [
+    "Ofrenda",
+    "Retrato"
+   ],
+   [
+    "Cempasúchil",
+    "Camino"
+   ],
+   [
+    "Papel picado",
+    "Tijeras"
+   ],
+   [
+    "Catrina",
+    "Elegancia"
+   ],
+   [
+    "Panteón",
+    "Silencio"
+   ],
+   [
+    "Veladora",
+    "Cerillo"
+   ],
+   [
+    "Copal",
+    "Humo"
+   ],
+   [
+    "Mañanitas",
+    "Madrugada"
+   ],
+   [
+    "Velas",
+    "Apagón"
+   ],
+   [
+    "Globos",
+    "Pinchar"
+   ],
+   [
+    "Gorrito",
+    "Elástico"
+   ],
+   [
+    "Regalo",
+    "Moño"
+   ],
+   [
+    "Invitación",
+    "Sobre"
+   ],
+   [
+    "Bolo",
+    "Despedida"
+   ],
+   [
+    "Payaso",
+    "Zapatos grandes"
+   ],
+   [
+    "Brincolín",
+    "Calcetines"
+   ],
+   [
+    "Mago",
+    "Desaparecer"
+   ],
+   [
+    "Serpentinas",
+    "Rollito de papel"
+   ],
+   [
+    "Confeti",
+    "Barrer después"
+   ],
+   [
+    "Cohetes",
+    "Perros asustados"
+   ],
+   [
+    "Vestido de novia",
+    "Cola larga"
+   ],
+   [
+    "Ramo",
+    "Atrapar"
+   ],
+   [
+    "Vals",
+    "Uno dos tres"
+   ],
+   [
+    "Brindis",
+    "Discurso"
+   ],
+   [
+    "Luna de miel",
+    "Hotel"
+   ],
+   [
+    "Padrinos",
+    "Compadres"
+   ],
+   [
+    "Lazo",
+    "Ocho"
+   ],
+   [
+    "Arras",
+    "Trece"
+   ],
+   [
+    "Dama de honor",
+    "Mismo color"
+   ],
+   [
+    "Tornafiesta",
+    "Al día siguiente"
+   ],
+   [
+    "Mesa de regalos",
+    "Licuadora"
+   ],
+   [
+    "Quinceañera",
+    "Tiara"
+   ],
+   [
+    "Chambelanes",
+    "Coreografía"
+   ],
+   [
+    "Última muñeca",
+    "Infancia"
+   ],
+   [
+    "Bautizo",
+    "Monedas al aire"
+   ],
+   [
+    "Primera comunión",
+    "Vestido blanco"
+   ],
+   [
+    "Propósitos",
+    "Gimnasio"
+   ],
+   [
+    "Cuenta regresiva",
+    "Despegue"
+   ],
+   [
+    "Maletas",
+    "Viajero"
+   ],
+   [
+    "Grito",
+    "Balcón"
+   ],
+   [
+    "Desfile",
+    "Banqueta"
+   ],
+   [
+    "Matraca",
+    "Ruido de madera"
+   ],
+   [
+    "Noche mexicana",
+    "Bigote pintado"
+   ],
+   [
+    "Bruja",
+    "Verruga"
+   ],
+   [
+    "Fantasma",
+    "Sábana"
+   ],
+   [
+    "Murciélago",
+    "Cueva"
+   ],
+   [
+    "Telaraña",
+    "Rincón olvidado"
+   ],
+   [
+    "Momia",
+    "Egipto"
+   ],
+   [
+    "Esqueleto",
+    "Radiografía"
+   ],
+   [
+    "Caldero",
+    "Hervir"
+   ],
+   [
+    "Hombre lobo",
+    "Luna llena"
+   ],
+   [
+    "Casa embrujada",
+    "Rechinido"
+   ],
+   [
+    "Gato negro",
+    "Cruzarse"
+   ],
+   [
+    "Conejo de Pascua",
+    "Canasta"
+   ],
+   [
+    "Palmas",
+    "Trenzar"
+   ],
+   [
+    "Procesión",
+    "Paso lento"
+   ],
+   [
+    "Corazón",
+    "Lado izquierdo"
+   ],
+   [
+    "Cupido",
+    "Flecha"
+   ],
+   [
+    "Rosas",
+    "Florero"
+   ],
+   [
+    "Tarjeta",
+    "Firma"
+   ],
+   [
+    "Peluche",
+    "Abrazar"
+   ],
+   [
+    "Cascarones",
+    "Carnaval"
+   ],
+   [
+    "Mesa de dulces",
+    "Antojo"
+   ],
+   [
+    "Recuerdos",
+    "Nombre y fecha"
+   ],
+   [
+    "Centro de mesa",
+    "Llevárselo al final"
+   ],
+   [
+    "Pista de baile",
+    "Zapatos en mano"
+   ],
+   [
+    "Fiesta sorpresa",
+    "Secreto"
+   ],
+   [
+    "Karaoke",
+    "Desafinar"
+   ],
+   [
+    "Posada",
+    "Vecinos"
+   ],
+   [
+    "Diez de mayo",
+    "Bailable"
+   ],
+   [
+    "Corona de adviento",
+    "Domingos de diciembre"
+   ],
+   [
+    "Fotógrafo",
+    "Flash"
+   ],
+   [
+    "Iglesia",
+    "Bancas"
+   ],
+   [
+    "Novios",
+    "Muñequitos de pastel"
+   ],
+   [
+    "Candelaria",
+    "Febrero"
+   ],
+   [
+    "Día del Niño",
+    "Abril"
+   ],
+   [
+    "Baile del billete",
+    "Alfileres"
+   ],
+   [
+    "Fiesta patronal",
+    "Santo del pueblo"
+   ],
+   [
+    "Banquete",
+    "Meseros"
+   ]
+  ]
+ },
+ "mexico": {
+  "nombre": "Cosas de México",
+  "emoji": "🇲🇽",
+  "palabras": [
+   [
+    "Xochimilco",
+    "Canales"
+   ],
+   [
+    "Chichén Itzá",
+    "Equinoccio"
+   ],
+   [
+    "Teotihuacán",
+    "Sol y luna"
+   ],
+   [
+    "Zócalo",
+    "Plancha"
+   ],
+   [
+    "Cancún",
+    "Arena blanca"
+   ],
+   [
+    "Acapulco",
+    "Clavados"
+   ],
+   [
+    "Bellas Artes",
+    "Mármol"
+   ],
+   [
+    "Chapultepec",
+    "Zoológico"
+   ],
+   [
+    "Basílica",
+    "Rodillas"
+   ],
+   [
+    "Cenote",
+    "Estalactitas"
+   ],
+   [
+    "Popocatépetl",
+    "Ceniza"
+   ],
+   [
+    "Barrancas del Cobre",
+    "Tren"
+   ],
+   [
+    "Taxco",
+    "Plata"
+   ],
+   [
+    "Guanajuato",
+    "Túneles"
+   ],
+   [
+    "Tulum",
+    "Acantilado"
+   ],
+   [
+    "Malecón",
+    "Atardecer"
+   ],
+   [
+    "Garibaldi",
+    "Trompetas"
+   ],
+   [
+    "Pueblo mágico",
+    "Empedrado"
+   ],
+   [
+    "Mercado",
+    "Marchante"
+   ],
+   [
+    "Kiosco",
+    "Tarde de banda"
+   ],
+   [
+    "Vecindad",
+    "Patio compartido"
+   ],
+   [
+    "Boiler",
+    "Baño frío"
+   ],
+   [
+    "Metate",
+    "Tres patas"
+   ],
+   [
+    "Alebrije",
+    "Colores imposibles"
+   ],
+   [
+    "Talavera",
+    "Azul y blanco"
+   ],
+   [
+    "Barro negro",
+    "Brillo oscuro"
+   ],
+   [
+    "Jícara",
+    "Laca de colores"
+   ],
+   [
+    "Calendario azteca",
+    "Piedra redonda"
+   ],
+   [
+    "Pirámide",
+    "Escalones"
+   ],
+   [
+    "Mariachi",
+    "Moño grande"
+   ],
+   [
+    "Serenata",
+    "Ventana"
+   ],
+   [
+    "Jarabe tapatío",
+    "Zapateado"
+   ],
+   [
+    "Marimba",
+    "Baquetas"
+   ],
+   [
+    "Guitarrón",
+    "Panza grande"
+   ],
+   [
+    "Son jarocho",
+    "Tarima"
+   ],
+   [
+    "Huapango",
+    "Falsete"
+   ],
+   [
+    "Cumbia",
+    "Sonidero"
+   ],
+   [
+    "Voladores",
+    "Palo gigante"
+   ],
+   [
+    "Chinelos",
+    "Barba puntiaguda"
+   ],
+   [
+    "Ballet folclórico",
+    "Faldas giratorias"
+   ],
+   [
+    "Lucha libre",
+    "Llave"
+   ],
+   [
+    "Charro",
+    "Espuelas"
+   ],
+   [
+    "Telenovela",
+    "Gemela malvada"
+   ],
+   [
+    "Chavo del Ocho",
+    "Barril"
+   ],
+   [
+    "Juego de pelota",
+    "Cadera"
+   ],
+   [
+    "Llorona",
+    "Río de noche"
+   ],
+   [
+    "Chupacabras",
+    "Leyenda rural"
+   ],
+   [
+    "Temazcal",
+    "Vapor"
+   ],
+   [
+    "Curandero",
+    "Hierbas"
+   ],
+   [
+    "Mal de ojo",
+    "Pulsera roja"
+   ],
+   [
+    "Milagritos",
+    "Promesa"
+   ],
+   [
+    "Águila",
+    "Vista aguda"
+   ],
+   [
+    "Himno nacional",
+    "Mano al pecho"
+   ],
+   [
+    "Ajolote",
+    "Billete de cincuenta"
+   ],
+   [
+    "Xoloitzcuintle",
+    "Sin pelo"
+   ],
+   [
+    "Chihuahua",
+    "Bolso"
+   ],
+   [
+    "Monarca",
+    "Migración"
+   ],
+   [
+    "Maguey",
+    "Penca"
+   ],
+   [
+    "Sábila",
+    "Quemadura"
+   ],
+   [
+    "Centenario",
+    "Oro"
+   ],
+   [
+    "Jaguar",
+    "Selva"
+   ],
+   [
+    "Lotería",
+    "Frijolitos"
+   ],
+   [
+    "Trompo",
+    "Cordel"
+   ],
+   [
+    "Balero",
+    "Puntería"
+   ],
+   [
+    "Yoyo",
+    "Subir y bajar"
+   ],
+   [
+    "Canicas",
+    "Hoyito en tierra"
+   ],
+   [
+    "Matatena",
+    "Pelotita"
+   ],
+   [
+    "Papalote",
+    "Marzo"
+   ],
+   [
+    "Escondidas",
+    "Contar a cien"
+   ],
+   [
+    "Doña Blanca",
+    "Ronda"
+   ],
+   [
+    "Las traes",
+    "Correr y tocar"
+   ],
+   [
+    "Tazos",
+    "Bolsa de frituras"
+   ],
+   [
+    "Tianguis",
+    "Lona rosa"
+   ],
+   [
+    "Trajinera",
+    "Arco con nombre"
+   ],
+   [
+    "Metro",
+    "Empujones"
+   ],
+   [
+    "Pesero",
+    "Esquina"
+   ],
+   [
+    "Trolebús",
+    "Cables arriba"
+   ],
+   [
+    "Vocho",
+    "Motor atrás"
+   ],
+   [
+    "Tiendita",
+    "Fiado"
+   ],
+   [
+    "Basurero",
+    "Campanita"
+   ],
+   [
+    "Afilador",
+    "Flauta"
+   ],
+   [
+    "Fierro viejo",
+    "Colchones"
+   ],
+   [
+    "Organillero",
+    "Manivela"
+   ],
+   [
+    "Bolero",
+    "Banquito"
+   ],
+   [
+    "Viene viene",
+    "Franela roja"
+   ],
+   [
+    "Chancla",
+    "Voladora"
+   ],
+   [
+    "Tope",
+    "Frenar"
+   ],
+   [
+    "Glorieta",
+    "Vueltas"
+   ],
+   [
+    "Caseta",
+    "Carretera"
+   ],
+   [
+    "Fonda",
+    "Comida corrida"
+   ],
+   [
+    "Palenque",
+    "Selva"
+   ],
+   [
+    "Frida Kahlo",
+    "Autorretrato"
+   ],
+   [
+    "Cri-Cri",
+    "Patita"
+   ],
+   [
+    "Torre Latinoamericana",
+    "Mirador"
+   ],
+   [
+    "Tula",
+    "Gigantes de piedra"
+   ],
+   [
+    "Cañón del Sumidero",
+    "Lancha"
+   ],
+   [
+    "Bacalar",
+    "Siete colores"
+   ],
+   [
+    "Cozumel",
+    "Buceo"
+   ],
+   [
+    "Pico de Orizaba",
+    "Nieve eterna"
+   ],
+   [
+    "Central de autobuses",
+    "Andén"
+   ],
+   [
+    "Bicitaxi",
+    "Pedalear"
+   ],
+   [
+    "Pirinola",
+    "Toma todo"
+   ],
+   [
+    "Serpientes y escaleras",
+    "Mala casilla"
+   ],
+   [
+    "Avión",
+    "Gis"
+   ],
+   [
+    "Encantados",
+    "Congelado"
+   ],
+   [
+    "Quemados",
+    "Pelotazo"
+   ],
+   [
+    "Resorte",
+    "Brincos"
+   ],
+   [
+    "Jaripeo",
+    "Ocho segundos"
+   ],
+   [
+    "Escaramuza",
+    "Falda a caballo"
+   ],
+   [
+    "Banda",
+    "Tuba"
+   ],
+   [
+    "Conjunto norteño",
+    "Acordeón"
+   ],
+   [
+    "Ámbar",
+    "Mosquito atrapado"
+   ],
+   [
+    "Chinampa",
+    "Isla de cultivo"
+   ],
+   [
+    "Milpa",
+    "Espantapájaros"
+   ],
+   [
+    "Biznaga",
+    "Desierto"
+   ],
+   [
+    "Árbol del Tule",
+    "Tronco gigante"
+   ],
+   [
+    "Alerta sísmica",
+    "Simulacro"
+   ],
+   [
+    "Pipa",
+    "Escasez"
+   ],
+   [
+    "Puente",
+    "Lunes libre"
+   ],
+   [
+    "Tanda",
+    "Ahorro"
+   ],
+   [
+    "Sobremesa",
+    "Platicar"
+   ],
+   [
+    "Mercería",
+    "Botones"
+   ],
+   [
+    "Tlapalería",
+    "Tornillos"
+   ],
+   [
+    "Estudiantina",
+    "Capa y listones"
+   ],
+   [
+    "Guelaguetza",
+    "Regalo compartido"
+   ]
+  ]
+ }
+}

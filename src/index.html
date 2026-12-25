@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#160f2e">
+<title>Impostor · el juego de las palabras</title>
+<meta name="description" content="El juego del impostor para jugar en familia, con más de 2,000 palabras mexicanas, cada una con su pista.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Impostor">
+<style>
+:root{--bg:#160f2e;--bg2:#2b1752;--card:#241a45;--ink:#fff;--soft:#c9bfee;--line:#3b2e68;--accent:#ff3f6c;--gold:#ffc23d;--good:#3be0aa;--r:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg) radial-gradient(130% 70% at 50% -10%,var(--bg2),transparent 70%) no-repeat;color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;touch-action:manipulation;min-height:100vh}
+#app{max-width:520px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 18px calc(22px + env(safe-area-inset-bottom));min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:14px}
+h1{font-size:28px;font-weight:900;margin:0;line-height:1.1}
+h2{font-size:18px;margin:0;font-weight:800}
+p{margin:0}
+button{font:inherit;color:inherit}
+.btn{display:block;width:100%;border-radius:var(--r);padding:14px 18px;font-weight:800;font-size:18px;background:var(--card);border:2px solid var(--line);cursor:pointer;min-height:56px;text-align:center;text-decoration:none;color:var(--ink)}
+.btn small{display:block;font-weight:500;font-size:14px;color:var(--soft);margin-top:2px}
+.btn.big{background:var(--accent);border-color:var(--accent);font-size:20px;min-height:64px;box-shadow:0 10px 28px -10px rgba(255,63,108,.8)}
+.btn.big small{color:#ffe1e8}
+.btn.ghost{background:transparent}
+.btn.warn{border-color:var(--gold);color:var(--gold)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:active:not(:disabled){transform:scale(.98)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+.top{display:flex;align-items:center;gap:10px;min-height:48px}
+.back{width:48px;height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:26px;line-height:1;cursor:pointer;flex:none}
+.box{background:rgba(36,26,69,.9);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:12px}
+.box-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.muted{color:var(--soft);font-size:15px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.grow{flex:1}
+.hero{text-align:center;padding:28px 0 6px}
+.hero .logo{font-size:64px;line-height:1}
+.hero h1{font-size:44px;letter-spacing:2px;margin-top:8px}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--soft);margin-top:6px}
+.foot{text-align:center;color:var(--soft);font-size:14px;margin-top:auto;padding-top:8px}
+ol.players{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+ol.players li{display:flex;gap:8px;align-items:center}
+ol.players .n{width:26px;text-align:right;color:var(--soft);font-weight:700;flex:none}
+ol.players input{flex:1;min-width:0;height:48px;border-radius:12px;border:2px solid var(--line);background:#1b1336;color:var(--ink);font:inherit;padding:0 12px}
+.x{width:48px;height:48px;border-radius:12px;border:2px solid var(--line);background:transparent;font-size:22px;cursor:pointer;flex:none}
+.x:disabled{opacity:.3}
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper button{width:56px;height:56px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-size:28px;font-weight:800;cursor:pointer}
+.stepper button:disabled{opacity:.3}
+.stepper output{font-size:34px;font-weight:900;min-width:40px;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:transparent;border-radius:999px;padding:9px 14px;font-size:15px;font-weight:700;cursor:pointer;min-height:44px}
+.chip small{color:var(--soft);font-weight:500;margin-left:4px}
+.chip[aria-pressed=true]{background:var(--good);border-color:var(--good);color:#0c2a20}
+.chip[aria-pressed=true] small{color:#14523d}
+.link{background:none;border:0;color:var(--gold);font-weight:700;cursor:pointer;padding:8px 4px;min-height:44px}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;cursor:pointer}
+.toggle input{appearance:none;width:56px;height:32px;border-radius:999px;background:var(--line);position:relative;flex:none;cursor:pointer;transition:background .2s}
+.toggle input::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.toggle input:checked{background:var(--good)}
+.toggle input:checked::after{left:28px}
+.sticky{position:sticky;bottom:0;margin:auto -18px 0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%)}
+.center{flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px;text-align:center}
+.eyebrow{color:var(--soft);font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:14px}
+.handoff{font-size:30px}
+.handoff span{display:block;font-size:44px;color:var(--gold);margin-top:6px;word-break:break-word}
+.card{border-radius:24px;padding:28px 20px;text-align:center;display:flex;flex-direction:column;gap:10px;background:linear-gradient(160deg,#2f2160,#1d1440);border:2px solid var(--line)}
+.card.imp{background:linear-gradient(160deg,#5c1030,#2a0c22);border-color:var(--accent)}
+.card .label{color:var(--soft);font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:14px}
+.card .secret{font-size:40px;font-weight:900;line-height:1.1;word-break:break-word}
+.card.imp .secret{color:var(--accent);letter-spacing:2px}
+.card .cat{font-weight:700;color:var(--soft)}
+.card .pista{font-size:20px;margin-top:4px}
+.card .pista b{color:var(--gold)}
+.pill{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--line);font-weight:700;font-size:15px}
+.big-names{font-size:34px;font-weight:900;color:var(--accent);line-height:1.15;word-break:break-word}
+.seats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.seats .btn{font-size:17px;min-height:64px;word-break:break-word}
+.qr{background:#fff;border-radius:16px;padding:14px;align-self:center;width:min(100%,280px)}
+.qr svg{display:block;width:100%;height:auto}
+.url{font-size:13px;color:var(--soft);word-break:break-all;text-align:center}
+.round-head{display:flex;justify-content:space-between;align-items:center}
+.sym{font-size:34px;line-height:1}
+.rules{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px}
+.rules b{color:var(--gold)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#fff;color:#160f2e;font-weight:700;padding:10px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:9}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<script>/*QRCODE*/</script>
+<script>const CATS = /*WORDS*/;
+const BUILD = "/*BUILD*/";</script>
+<script>
+(() => {
+'use strict';
+const $app = document.getElementById('app');
+const LS = 'impostor.ajustes.v1', LSG = 'impostor.juego.v1', SSR = 'impostor.ronda.v1';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TOTAL = CATS.reduce((a, c) => a + c.palabras.length, 0);
+const catById = Object.fromEntries(CATS.map(c => [c.id, c]));
+const SYMS = ['🐙','🌵','🎺','🍉','🚀','🦊','🌮','🎈','🐢','⚡','🍄','🎲','🦜','🌙','🍩','🐝','🎸','🪅','🐳','🍓','🌽','🦋','🎩','🐸'];
+const fmt = n => n.toLocaleString('es-MX');
+
+// ---------- settings ----------
+const DEF = {names: ['', '', '', ''], k: 1, cats: CATS.map(c => c.id), hint: true, showCat: false, used: []};
+let S;
+try { S = Object.assign({}, DEF, JSON.parse(localStorage.getItem(LS)) || {}); } catch (e) { S = Object.assign({}, DEF); }
+S.cats = S.cats.filter(id => catById[id]);
+if (!S.cats.length) S.cats = DEF.cats.slice();
+if (!Array.isArray(S.names) || S.names.length < 3) S.names = DEF.names.slice();
+const save = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} };
+const nameOf = (names, i) => (names[i] || '').trim() || `Jugador ${i + 1}`;
+const maxImp = n => Math.max(1, Math.floor((n - 1) / 2));
+
+// ---------- randomness ----------
+function hash(str) {
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < str.length; i++) { const ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (h2 >>> 0) ^ (h1 >>> 0);
+}
+function seeded(str) {
+  let a = hash(str);
+  return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+const rand = () => { const u = new Uint32Array(1); crypto.getRandomValues(u); return u[0] / 4294967296; };
+function shuffle(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const pickSeats = (n, k, r) => shuffle([...Array(n).keys()], r).slice(0, k).sort((x, y) => x - y);
+function pool(ids) {
+  const out = [];
+  for (const c of CATS) if (ids.includes(c.id)) for (const [w, h] of c.palabras) out.push({w, h, c: c.id, key: c.id + '|' + w});
+  return out;
+}
+
+// ---------- UI helpers ----------
+let view = 'home', arm = null, toastT;
+function render() {
+  const html = V[view]();
+  $app.innerHTML = html;
+  const h = $app.querySelector('h1');
+  if (h) { h.tabIndex = -1; h.focus({preventScroll: true}); }
+  window.scrollTo(0, 0);
+}
+function go(v) { view = v; arm = null; persistRound(); render(); }
+function toast(msg) {
+  clearTimeout(toastT); document.querySelector('.toast')?.remove();
+  const t = document.createElement('div'); t.className = 'toast'; t.role = 'status'; t.textContent = msg;
+  document.body.appendChild(t); toastT = setTimeout(() => t.remove(), 2200);
+}
+const top = (title, back = 'home') => `<div class="top"><button class="back" data-a="go" data-v="${back}" aria-label="Volver">‹</button><h1>${title}</h1></div>`;
+// Two-tap buttons for things you don't want to hit by accident
+const twoTap = (action, label, cls = 'btn warn') => arm === action
+  ? `<button class="${cls}" data-a="${action}" data-armed="1">¿Seguro? Toca otra vez</button>`
+  : `<button class="${cls}" data-a="${action}">${label}</button>`;
+
+function roleCard({word, isImp, k, hint, showCat}) {
+  const c = catById[word.c];
+  const cat = showCat ? `<p class="cat">${c.emoji} ${esc(c.nombre)}</p>` : '';
+  if (!isImp) return `<div class="card"><p class="label">Tu palabra es</p><p class="secret">${esc(word.w)}</p>${cat}</div>`;
+  return `<div class="card imp"><p class="label">Eres el</p><p class="secret">IMPOSTOR</p>${cat}
+    <p class="pista">${hint ? `Tu pista: <b>${esc(word.h)}</b>` : 'Sin pista. ¡A improvisar!'}</p>
+    ${k > 1 ? `<p class="muted">Hay ${k} impostores, pero no sabes quiénes son los otros.</p>` : '<p class="muted">Disimula: haz como que sí sabes la palabra.</p>'}</div>`;
+}
+let wakeLock = null;
+async function keepAwake() { try { if ('wakeLock' in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); } } catch (e) {} }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && view !== 'home') keepAwake(); });
+
+// ---------- one phone ----------
+let R = null; // {names, imp, word, i, stage, starter, k, hint, showCat, back}
+function newRound() {
+  const n = S.names.length, names = S.names.map((_, i) => nameOf(S.names, i));
+  const p = pool(S.cats);
+  let fresh = p.filter(x => !S.used.includes(x.key));
+  if (!fresh.length) { const keys = new Set(p.map(x => x.key)); S.used = S.used.filter(k => !keys.has(k)); fresh = p; }
+  const word = fresh[Math.floor(rand() * fresh.length)];
+  S.used.push(word.key); if (S.used.length > 4000) S.used = S.used.slice(-4000); save();
+  const k = Math.min(S.k, maxImp(n));
+  R = {names, imp: pickSeats(n, k, rand), word, i: 0, stage: 'pass', starter: Math.floor(rand() * n), k, hint: S.hint, showCat: S.showCat, back: null};
+}
+function persistRound() { try { if (R && ['pass', 'play', 'reveal'].includes(view)) sessionStorage.setItem(SSR, JSON.stringify({R, view})); else if (view === 'home' || view === 'setup') sessionStorage.removeItem(SSR); } catch (e) {} }
+
+// ---------- each their own phone ----------
+let G = null, mode = 'uno'; // G: {v,s,n,k,c,h,m,p, seat, r, shown}
+const b64e = s => { let bin = ''; new TextEncoder().encode(s).forEach(b => { bin += String.fromCharCode(b); }); return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const b64d = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; const bin = atob(s); return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))); };
+const gameUrl = g => location.origin + location.pathname + '#j=' + b64e(JSON.stringify({v: g.v, s: g.s, n: g.n, k: g.k, c: g.c.length === CATS.length ? 0 : g.c, h: g.h, m: g.m, p: g.p.some(x => x) ? g.p : 0}));
+const saveGame = () => { try { localStorage.setItem(LSG, JSON.stringify(G)); } catch (e) {} };
+const orderCache = {};
+function mRound(g, r) {
+  const ck = g.s + g.c.join(',');
+  const order = orderCache[ck] || (orderCache[ck] = shuffle(pool(g.c), seeded(g.s + '|palabras')));
+  const word = order[(r - 1) % order.length];
+  const rr = seeded(g.s + '|ronda' + r);
+  const k = Math.min(g.k, maxImp(g.n));
+  const imp = pickSeats(g.n, k, rr);
+  return {word, imp, k, starter: Math.floor(rr() * g.n), sym: SYMS[Math.floor(rr() * SYMS.length)]};
+}
+function loadFromHash() {
+  const m = location.hash.match(/^#j=([\w-]+)/);
+  if (!m) return false;
+  try {
+    const d = JSON.parse(b64d(m[1]));
+    if (!d.c) d.c = CATS.map(c => c.id);
+    if (!d.p) d.p = [];
+    if (!d.s || !(d.n >= 3) || !Array.isArray(d.c)) throw 0;
+    let prev = null; try { prev = JSON.parse(localStorage.getItem(LSG)); } catch (e) {}
+    G = Object.assign({p: []}, d, prev && prev.s === d.s ? {seat: prev.seat, r: prev.r} : {seat: null, r: 1});
+    G.c = G.c.filter(id => catById[id]); G.shown = false;
+    saveGame();
+    view = G.seat == null ? 'join' : 'card';
+    if (d.v !== BUILD) setTimeout(() => toast('Este juego se creó con otra versión. Recarguen todos la página.'), 400);
+    return true;
+  } catch (e) { history.replaceState(null, '', location.pathname); toast('El enlace del juego no es válido'); return false; }
+}
+
+// ---------- views ----------
+const V = {
+home() {
+  let saved = null; try { saved = JSON.parse(localStorage.getItem(LSG)); } catch (e) {}
+  return `<div class="hero"><div class="logo" aria-hidden="true">🕵️</div><h1>IMPOS<span>TOR</span></h1><p>El juego de las palabras para jugar en familia</p></div>
+  <div class="stack">
+    <button class="btn big" data-a="setup" data-m="uno">📱 Un solo cel<small>Se lo van pasando de mano en mano</small></button>
+    <button class="btn" data-a="setup" data-m="varios">👨‍👩‍👧‍👦 Cada quien su cel<small>Uno crea el juego y los demás escanean</small></button>
+    ${saved && saved.s ? `<button class="btn ghost" data-a="resume">Seguir con el juego de varios cels<small>Ronda ${saved.r || 1}</small></button>` : ''}
+    <button class="btn ghost" data-a="go" data-v="rules">¿Cómo se juega?</button>
+  </div>
+  <p class="foot">${fmt(TOTAL)} palabras con pista · ${CATS.length} categorías</p>`;
+},
+rules() {
+  return `${top('¿Cómo se juega?')}
+  <div class="box"><ol class="rules">
+    <li>Todos reciben la <b>misma palabra secreta</b>… menos el <b>impostor</b>, que solo recibe una pista.</li>
+    <li>Por turnos, cada quien dice <b>una palabra</b> relacionada con la secreta. Ni muy obvia (el impostor la adivina) ni muy rebuscada (van a pensar que tú eres el impostor).</li>
+    <li>El impostor tiene que <b>disimular</b> y decir algo que suene a que sí sabe.</li>
+    <li>Después de una o dos vueltas, <b>voten a la de tres</b>: todos señalan a quien creen que es el impostor.</li>
+    <li>Si atrapan al impostor, todavía puede <b>robarse la victoria</b> si adivina la palabra secreta.</li>
+  </ol></div>
+  <div class="box"><h2>Dos formas de jugar</h2>
+    <p><b>Un solo cel:</b> el teléfono va pasando y cada quien ve su papel en secreto.</p>
+    <p><b>Cada quien su cel:</b> uno crea el juego y comparte un código QR o un enlace. Cada quien elige su nombre y ve su papel en su propio teléfono. Funciona aunque estén en casas distintas, por videollamada.</p></div>
+  <button class="btn big" data-a="go" data-v="home">¡Entendido!</button>`;
+},
+setup() {
+  const n = S.names.length, mi = maxImp(n);
+  if (S.k > mi) S.k = mi;
+  const allOn = S.cats.length === CATS.length;
+  const count = pool(S.cats).length;
+  return `${top(mode === 'uno' ? 'Un solo cel' : 'Cada quien su cel')}
+  <div class="box"><div class="box-head"><h2>Jugadores</h2><span class="pill">${n}</span></div>
+    <ol class="players">${S.names.map((nm, i) => `<li><span class="n">${i + 1}</span><input value="${esc(nm)}" placeholder="Jugador ${i + 1}" data-i="${i}" maxlength="18" autocomplete="off" enterkeyhint="next" aria-label="Nombre del jugador ${i + 1}"><button class="x" data-a="del" data-i="${i}" aria-label="Quitar a ${esc(nameOf(S.names, i))}" ${n <= 3 ? 'disabled' : ''}>×</button></li>`).join('')}</ol>
+    <button class="btn ghost" data-a="add" ${n >= 20 ? 'disabled' : ''}>+ Agregar jugador</button></div>
+  <div class="box"><h2>Impostores</h2>
+    <div class="stepper"><button data-a="kMinus" aria-label="Menos impostores" ${S.k <= 1 ? 'disabled' : ''}>−</button><output aria-live="polite">${S.k}</output><button data-a="kPlus" aria-label="Más impostores" ${S.k >= mi ? 'disabled' : ''}>+</button></div>
+    <p class="muted">Con ${n} jugadores puede haber hasta ${mi}.</p></div>
+  <div class="box"><div class="box-head"><h2>Categorías</h2><button class="link" data-a="${allOn ? 'catsNone' : 'catsAll'}">${allOn ? 'Quitar todas' : 'Todas'}</button></div>
+    <div class="chips">${CATS.map(c => { const on = S.cats.includes(c.id); return `<button class="chip" data-a="cat" data-id="${c.id}" aria-pressed="${on}">${c.emoji} ${esc(c.nombre)}<small>${c.palabras.length}</small></button>`; }).join('')}</div>
+    <p class="muted">${fmt(count)} palabras en juego.</p></div>
+  <div class="box">
+    <label class="toggle"><span>Pista para el impostor</span><input type="checkbox" data-s="hint" ${S.hint ? 'checked' : ''}></label>
+    <label class="toggle"><span>Mostrar la categoría<br><small class="muted">También la ve el impostor, así que le ayuda</small></span><input type="checkbox" data-s="showCat" ${S.showCat ? 'checked' : ''}></label></div>
+  <div class="sticky"><button class="btn big" data-a="${mode === 'uno' ? 'start' : 'create'}" ${count ? '' : 'disabled'}>${mode === 'uno' ? '¡A jugar!' : 'Crear juego'}</button></div>`;
+},
+pass() {
+  const i = R.i, n = R.names.length, name = esc(R.names[i]);
+  if (R.stage === 'pass') return `<div class="center">
+    <p class="eyebrow">${R.back ? 'Volver a ver' : `Jugador ${i + 1} de ${n}`}</p>
+    <h1 class="handoff">Pásale el cel a <span>${name}</span></h1>
+    <button class="btn big" data-a="see">Soy ${name}, ver mi palabra</button>
+    <p class="muted">Que nadie más vea la pantalla 👀</p></div>`;
+  return `<div class="center">
+    <p class="eyebrow">${name}</p>
+    ${roleCard({word: R.word, isImp: R.imp.includes(i), k: R.k, hint: R.hint, showCat: R.showCat})}
+    <button class="btn big" data-a="hide">Ya la vi, esconder</button></div>`;
+},
+play() {
+  return `<div class="top"><h1>¡A jugar!</h1></div>
+  <div class="card"><p class="label">Empieza</p><p class="secret" style="color:var(--gold)">${esc(R.names[R.starter])}</p><p>y siguen hacia la derecha.</p></div>
+  <div class="box"><p>Cada quien dice <b>una palabra</b> relacionada con la secreta. Después de una o dos vueltas, <b>a votar a la de tres</b>.</p>
+    ${R.showCat ? `<p class="muted">Categoría: ${catById[R.word.c].emoji} ${esc(catById[R.word.c].nombre)}</p>` : ''}</div>
+  <div class="stack" style="margin-top:auto">
+    ${twoTap('revealAll', 'Revelar al impostor', 'btn big')}
+    <button class="btn ghost" data-a="go" data-v="forgot">¿Alguien olvidó su palabra?</button>
+  </div>`;
+},
+forgot() {
+  return `${top('¿Quién la olvidó?', 'play')}
+  <div class="seats">${R.names.map((nm, i) => `<button class="btn" data-a="repeek" data-i="${i}">${esc(nm)}</button>`).join('')}</div>`;
+},
+reveal() {
+  const names = R.imp.map(i => esc(R.names[i]));
+  return `<div class="center">
+    <p class="eyebrow">${R.k > 1 ? 'Los impostores eran' : 'El impostor era'}</p>
+    <p class="big-names">${names.join('<br>')}</p>
+    <div class="card"><p class="label">La palabra era</p><p class="secret">${esc(R.word.w)}</p><p class="muted">Pista del impostor: ${esc(R.word.h)}</p></div>
+  </div>
+  <div class="stack">
+    <button class="btn big" data-a="again">Otra ronda</button>
+    <button class="btn ghost" data-a="setup" data-m="uno">Cambiar jugadores o ajustes</button>
+  </div>`;
+},
+host() {
+  const url = gameUrl(G);
+  let svg = '';
+  try { const q = qrcode(0, 'L'); q.addData(url); q.make(); svg = q.createSvgTag({cellSize: 4, margin: 2, scalable: true}); } catch (e) {}
+  return `${top('Invita a jugar', G.seat == null ? 'join' : 'card')}
+  <p class="muted">Que cada quien escanee el código con la cámara de su cel, o mándales el enlace por WhatsApp.</p>
+  ${svg ? `<div class="qr" role="img" aria-label="Código QR del juego">${svg}</div>` : ''}
+  <div class="stack">
+    <button class="btn" data-a="share">Compartir enlace</button>
+    <p class="url">${esc(url)}</p>
+    <button class="btn big" data-a="go" data-v="${G.seat == null ? 'join' : 'card'}">${G.seat == null ? 'Entrar a jugar' : 'Volver a mi palabra'}</button>
+  </div>`;
+},
+join() {
+  return `${top('¿Quién eres?', 'home')}
+  <p class="muted">Elige tu nombre. Cada quien uno distinto.</p>
+  <div class="seats">${Array.from({length: G.n}, (_, i) => `<button class="btn" data-a="seat" data-i="${i}">${esc(nameOf(G.p, i))}</button>`).join('')}</div>
+  <button class="btn ghost" data-a="go" data-v="host">Mostrar código para invitar</button>`;
+},
+card() {
+  const rd = mRound(G, G.r), me = esc(nameOf(G.p, G.seat));
+  return `<div class="round-head"><h1>Ronda ${G.r}</h1><span class="sym" aria-label="Símbolo de la ronda">${rd.sym}</span></div>
+  <p class="muted">Todos deben ver la misma ronda y el mismo símbolo. Eres <b>${me}</b>.</p>
+  ${G.shown ? roleCard({word: rd.word, isImp: rd.imp.includes(G.seat), k: rd.k, hint: !!G.h, showCat: !!G.m}) + `<button class="btn" data-a="mHide">Esconder</button>`
+    : `<button class="btn big" data-a="mShow" style="min-height:120px">Ver mi palabra</button>`}
+  <div class="box"><p>Empieza <b>${esc(nameOf(G.p, rd.starter))}</b> y siguen hacia la derecha.</p></div>
+  <div class="stack" style="margin-top:auto">
+    ${twoTap('mReveal', 'Revelar al impostor')}
+    ${twoTap('mNext', 'Siguiente ronda', 'btn')}
+    <button class="btn ghost" data-a="go" data-v="host">Invitar a alguien más</button>
+    <button class="btn ghost" data-a="go" data-v="join">No soy ${me}</button>
+  </div>`;
+},
+mreveal() {
+  const rd = mRound(G, G.r);
+  return `<div class="center">
+    <p class="eyebrow">Ronda ${G.r} ${rd.sym} · ${rd.k > 1 ? 'Los impostores eran' : 'El impostor era'}</p>
+    <p class="big-names">${rd.imp.map(i => esc(nameOf(G.p, i))).join('<br>')}</p>
+    <div class="card"><p class="label">La palabra era</p><p class="secret">${esc(rd.word.w)}</p><p class="muted">Pista del impostor: ${esc(rd.word.h)}</p></div>
+  </div>
+  <div class="stack"><button class="btn big" data-a="mNext" data-armed="1">Siguiente ronda</button>
+    <button class="btn ghost" data-a="go" data-v="card">Volver</button></div>`;
+},
+};
+
+// ---------- actions ----------
+const A = {
+  go: b => go(b.dataset.v),
+  setup: b => { mode = b.dataset.m; go('setup'); },
+  add: () => { if (S.names.length < 20) { S.names.push(''); save(); render(); const ins = $app.querySelectorAll('ol.players input'); ins[ins.length - 1]?.focus(); } },
+  del: b => { if (S.names.length > 3) { S.names.splice(+b.dataset.i, 1); save(); render(); } },
+  kMinus: () => { S.k = Math.max(1, S.k - 1); save(); render(); },
+  kPlus: () => { S.k = Math.min(maxImp(S.names.length), S.k + 1); save(); render(); },
+  cat: b => { const id = b.dataset.id; S.cats = S.cats.includes(id) ? S.cats.filter(x => x !== id) : CATS.map(c => c.id).filter(x => x === id || S.cats.includes(x)); save(); render(); },
+  catsAll: () => { S.cats = CATS.map(c => c.id); save(); render(); },
+  catsNone: () => { S.cats = []; save(); render(); },
+  start: () => { newRound(); keepAwake(); go('pass'); },
+  see: () => { R.stage = 'see'; render(); },
+  hide: () => {
+    R.stage = 'pass';
+    if (R.back) { R.back = null; go('play'); return; }
+    R.i++; if (R.i >= R.names.length) go('play'); else { persistRound(); render(); }
+  },
+  repeek: b => { R.i = +b.dataset.i; R.back = 'play'; R.stage = 'pass'; go('pass'); },
+  revealAll: b => { if (!b.dataset.armed) { arm = 'revealAll'; render(); return; } go('reveal'); },
+  again: () => { newRound(); go('pass'); },
+  create: () => {
+    const n = S.names.length;
+    G = {v: BUILD, s: Math.floor(rand() * 2 ** 32).toString(36), n, k: Math.min(S.k, maxImp(n)), c: S.cats.slice(), h: S.hint ? 1 : 0, m: S.showCat ? 1 : 0, p: S.names.map(x => x.trim()), seat: null, r: 1, shown: false};
+    saveGame(); history.replaceState(null, '', gameUrl(G)); keepAwake(); go('host');
+  },
+  resume: () => { try { G = JSON.parse(localStorage.getItem(LSG)); G.shown = false; history.replaceState(null, '', gameUrl(G)); go(G.seat == null ? 'join' : 'card'); } catch (e) { toast('No encontré el juego'); } },
+  share: async () => {
+    const url = gameUrl(G);
+    try { if (navigator.share) { await navigator.share({title: 'Impostor', text: '¡Únete al juego del impostor!', url}); return; } } catch (e) { if (e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(url); toast('Enlace copiado'); } catch (e) { toast('Copia el enlace de abajo'); }
+  },
+  seat: b => { G.seat = +b.dataset.i; G.shown = false; saveGame(); keepAwake(); go('card'); },
+  mShow: () => { G.shown = true; render(); },
+  mHide: () => { G.shown = false; render(); },
+  mReveal: b => { if (!b.dataset.armed) { arm = 'mReveal'; render(); return; } G.shown = false; go('mreveal'); },
+  mNext: b => { if (!b.dataset.armed) { arm = 'mNext'; render(); return; } G.r++; G.shown = false; saveGame(); go('card'); toast(`Ronda ${G.r}`); },
+};
+$app.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]');
+  if (!b || b.disabled) return;
+  if (arm && b.dataset.a !== arm) { arm = null; }
+  A[b.dataset.a]?.(b);
+});
+$app.addEventListener('input', e => { const t = e.target; if (t.matches('input[data-i]')) { S.names[+t.dataset.i] = t.value; save(); } });
+$app.addEventListener('change', e => { const t = e.target; if (t.dataset.s) { S[t.dataset.s] = t.checked; save(); } });
+$app.addEventListener('keydown', e => {
+  const t = e.target;
+  if (e.key === 'Enter' && t.matches('input[data-i]')) { e.preventDefault(); const ins = [...$app.querySelectorAll('ol.players input')]; const nx = ins[ins.indexOf(t) + 1]; if (nx) nx.focus(); else t.blur(); }
+});
+window.addEventListener('hashchange', () => { if (loadFromHash()) render(); });
+
+// ---------- start ----------
+if (!loadFromHash()) {
+  try { const s = JSON.parse(sessionStorage.getItem(SSR)); if (s && s.R && s.R.word) { R = s.R; view = s.view; } } catch (e) {}
+}
+render();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+</script>
+</body>
+</html>
