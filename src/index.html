@@ -198,12 +198,12 @@ function newRound() {
   const word = fresh[Math.floor(rand() * fresh.length)];
   S.used.push(word.key); if (S.used.length > 4000) S.used = S.used.slice(-4000); save();
   const k = Math.min(S.k, maxImp(n));
-  R = {names, imp: pickSeats(n, k, rand), word, i: 0, stage: 'pass', starter: Math.floor(rand() * n), k, hint: S.hint, showCat: S.showCat, back: null};
+  R = {names, imp: pickSeats(n, k, rand), word, i: 0, stage: 'pass', starter: Math.floor(rand() * n), k, hint: S.hint, showCat: S.showCat};
 }
 function persistRound() { try { if (R && ['pass', 'play', 'reveal'].includes(view)) sessionStorage.setItem(SSR, JSON.stringify({R, view})); else if (view === 'home' || view === 'setup') sessionStorage.removeItem(SSR); } catch (e) {} }
 
 // ---------- each their own phone ----------
-let G = null, mode = 'uno'; // G: {v,s,n,k,c,h,m,p, seat, r, shown}
+let G = null, mode = 'uno'; // G: {v,s,n,k,c,h,m,p, seat, r, shown, seen}; seen = round whose word this phone already showed
 const b64e = s => { let bin = ''; new TextEncoder().encode(s).forEach(b => { bin += String.fromCharCode(b); }); return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
 const b64d = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; const bin = atob(s); return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))); };
 const gameUrl = g => location.origin + location.pathname + '#j=' + b64e(JSON.stringify({v: g.v, s: g.s, n: g.n, k: g.k, c: g.c.length === CATS.length ? 0 : g.c, h: g.h, m: g.m, p: g.p.some(x => x) ? g.p : 0}));
@@ -227,7 +227,7 @@ function loadFromHash() {
     if (!d.p) d.p = [];
     if (!d.s || !(d.n >= 3) || !Array.isArray(d.c)) throw 0;
     let prev = null; try { prev = JSON.parse(localStorage.getItem(LSG)); } catch (e) {}
-    G = Object.assign({p: []}, d, prev && prev.s === d.s ? {seat: prev.seat, r: prev.r} : {seat: null, r: 1});
+    G = Object.assign({p: []}, d, prev && prev.s === d.s ? {seat: prev.seat, r: prev.r, seen: prev.seen} : {seat: null, r: 1});
     G.c = G.c.filter(id => catById[id]); G.shown = false;
     saveGame();
     view = G.seat == null ? 'join' : 'card';
@@ -287,10 +287,10 @@ setup() {
 pass() {
   const i = R.i, n = R.names.length, name = esc(R.names[i]);
   if (R.stage === 'pass') return `<div class="top">${exitBtn()}</div><div class="center">
-    <p class="eyebrow">${R.back ? 'Volver a ver' : `Jugador ${i + 1} de ${n}`}</p>
+    <p class="eyebrow">Jugador ${i + 1} de ${n}</p>
     <h1 class="handoff">Pásale el cel a <span>${name}</span></h1>
     <button class="btn big" data-a="see">Soy ${name}, ver mi palabra</button>
-    <p class="muted">Que nadie más vea la pantalla 👀</p></div>`;
+    <p class="muted">Que nadie más vea la pantalla 👀<br>Solo se muestra una vez.</p></div>`;
   return `<div class="top">${exitBtn()}</div><div class="center">
     <p class="eyebrow">${name}</p>
     ${roleCard({word: R.word, isImp: R.imp.includes(i), k: R.k, hint: R.hint, showCat: R.showCat})}
@@ -303,12 +303,7 @@ play() {
     ${R.showCat ? `<p class="muted">Categoría: ${catById[R.word.c].emoji} ${esc(catById[R.word.c].nombre)}</p>` : ''}</div>
   <div class="stack" style="margin-top:auto">
     ${twoTap('revealAll', 'Revelar al impostor', 'btn big')}
-    <button class="btn ghost" data-a="go" data-v="forgot">¿Alguien olvidó su palabra?</button>
   </div>`;
-},
-forgot() {
-  return `${top('¿Quién la olvidó?', 'play')}
-  <div class="seats">${R.names.map((nm, i) => `<button class="btn" data-a="repeek" data-i="${i}">${esc(nm)}</button>`).join('')}</div>`;
 },
 reveal() {
   const names = R.imp.map(i => esc(R.names[i]));
@@ -333,7 +328,7 @@ host() {
   <div class="stack">
     <button class="btn" data-a="share">Compartir enlace</button>
     <p class="url">${esc(url)}</p>
-    <button class="btn big" data-a="go" data-v="${G.seat == null ? 'join' : 'card'}">${G.seat == null ? 'Entrar a jugar' : 'Volver a mi palabra'}</button>
+    <button class="btn big" data-a="go" data-v="${G.seat == null ? 'join' : 'card'}">${G.seat == null ? 'Entrar a jugar' : 'Volver a la ronda'}</button>
   </div>`;
 },
 join() {
@@ -346,8 +341,9 @@ card() {
   const rd = mRound(G, G.r), me = esc(nameOf(G.p, G.seat));
   return `<div class="round-head"><div class="top">${homeBtn()}<h1>Ronda ${G.r}</h1></div><span class="sym" aria-label="Símbolo de la ronda">${rd.sym}</span></div>
   <p class="muted">Todos deben ver la misma ronda y el mismo símbolo. Eres <b>${me}</b>.</p>
-  ${G.shown ? roleCard({word: rd.word, isImp: rd.imp.includes(G.seat), k: rd.k, hint: !!G.h, showCat: !!G.m}) + `<button class="btn" data-a="mHide">Esconder</button>`
-    : `<button class="btn big" data-a="mShow" style="min-height:120px">Ver mi palabra</button>`}
+  ${G.shown ? roleCard({word: rd.word, isImp: rd.imp.includes(G.seat), k: rd.k, hint: !!G.h, showCat: !!G.m}) + `<button class="btn big" data-a="mHide">Ya la vi, esconder</button>`
+    : G.seen === G.r ? `<div class="box"><p>Ya viste tu palabra de esta ronda. Solo se muestra una vez.</p></div>`
+    : `<button class="btn big" data-a="mShow" style="min-height:120px">Ver mi palabra</button><p class="muted">Solo se muestra una vez, fíjate bien.</p>`}
   <div class="box"><p>Empieza <b>${esc(nameOf(G.p, rd.starter))}</b> y siguen hacia la derecha.</p></div>
   <div class="stack" style="margin-top:auto">
     ${twoTap('mReveal', 'Revelar al impostor')}
@@ -386,10 +382,8 @@ const A = {
   see: () => { R.stage = 'see'; render(); },
   hide: () => {
     R.stage = 'pass';
-    if (R.back) { R.back = null; go('play'); return; }
     R.i++; if (R.i >= R.names.length) go('play'); else { persistRound(); render(); }
   },
-  repeek: b => { R.i = +b.dataset.i; R.back = 'play'; R.stage = 'pass'; go('pass'); },
   revealAll: b => { if (!b.dataset.armed) { arm = 'revealAll'; render(); return; } go('reveal'); },
   again: () => { newRound(); go('pass'); },
   create: () => {
@@ -404,8 +398,8 @@ const A = {
     try { if (navigator.share) { await navigator.share({title: 'Impostor', text: '¡Únete al juego del impostor!', url}); return; } } catch (e) { if (e.name === 'AbortError') return; }
     try { await navigator.clipboard.writeText(url); toast('Enlace copiado'); } catch (e) { toast('Copia el enlace de abajo'); }
   },
-  seat: b => { G.seat = +b.dataset.i; G.shown = false; saveGame(); keepAwake(); go('card'); },
-  mShow: () => { G.shown = true; render(); },
+  seat: b => { const i = +b.dataset.i; if (i !== G.seat) G.seen = 0; G.seat = i; G.shown = false; saveGame(); keepAwake(); go('card'); },
+  mShow: () => { if (G.seen === G.r) return; G.shown = true; G.seen = G.r; saveGame(); render(); },
   mHide: () => { G.shown = false; render(); },
   mReveal: b => { if (!b.dataset.armed) { arm = 'mReveal'; render(); return; } G.shown = false; go('mreveal'); },
   mNext: b => { if (!b.dataset.armed) { arm = 'mNext'; render(); return; } G.r++; G.shown = false; saveGame(); go('card'); toast(`Ronda ${G.r}`); },
