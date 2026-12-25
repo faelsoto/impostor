@@ -1,5 +1,5 @@
 // Written by build.py. Network first, cache as fallback, so the game also works offline.
-const C = 'impostor-3e01e538';
+const C = 'impostor-8ce23b54';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(FILES))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())));
