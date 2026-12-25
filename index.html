@@ -33,6 +33,7 @@ button{font:inherit;color:inherit}
 [tabindex="-1"]:focus{outline:none}
 .top{display:flex;align-items:center;gap:10px;min-height:48px}
 .back{width:48px;height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:26px;line-height:1;cursor:pointer;flex:none}
+.back.armed{width:auto;padding:0 14px;font-size:16px;font-weight:800;border-color:var(--gold);color:var(--gold)}
 .box{background:rgba(36,26,69,.9);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:12px}
 .box-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .muted{color:var(--soft);font-size:15px}
@@ -2412,10 +2413,14 @@ let S;
 try { S = Object.assign({}, DEF, JSON.parse(localStorage.getItem(LS)) || {}); } catch (e) { S = Object.assign({}, DEF); }
 S.cats = S.cats.filter(id => catById[id]);
 if (!S.cats.length) S.cats = DEF.cats.slice();
-if (!Array.isArray(S.names) || S.names.length < 3) S.names = DEF.names.slice();
+if (!Array.isArray(S.names) || !S.names.length) S.names = DEF.names.slice();
 const save = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} };
 const nameOf = (names, i) => (names[i] || '').trim() || `Jugador ${i + 1}`;
+// Only rows with a name are players; empty rows are ignored
+const filled = () => S.names.map(x => x.trim()).filter(Boolean);
 const maxImp = n => Math.max(1, Math.floor((n - 1) / 2));
+const impHint = n => n >= 3 ? `Con ${n} jugadores puede haber hasta ${maxImp(n)}.` : 'Se necesitan al menos 3 jugadores.';
+const startLabel = n => n >= 3 ? (mode === 'uno' ? '¡A jugar!' : 'Crear juego') : `Faltan ${3 - n} ${3 - n === 1 ? 'nombre' : 'nombres'}`;
 
 // ---------- randomness ----------
 function hash(str) {
@@ -2447,13 +2452,22 @@ function render() {
   if (h) { h.tabIndex = -1; h.focus({preventScroll: true}); }
   window.scrollTo(0, 0);
 }
-function go(v) { view = v; arm = null; persistRound(); render(); }
+function go(v) {
+  view = v; arm = null;
+  if (v === 'home' && location.hash) history.replaceState(null, '', location.pathname);
+  persistRound(); render();
+}
 function toast(msg) {
   clearTimeout(toastT); document.querySelector('.toast')?.remove();
   const t = document.createElement('div'); t.className = 'toast'; t.role = 'status'; t.textContent = msg;
   document.body.appendChild(t); toastT = setTimeout(() => t.remove(), 2200);
 }
 const top = (title, back = 'home') => `<div class="top"><button class="back" data-a="go" data-v="${back}" aria-label="Volver">‹</button><h1>${title}</h1></div>`;
+// Leaving mid-round loses it, so this one asks for a second tap
+const exitBtn = () => arm === 'exit'
+  ? `<button class="back armed" data-a="exit" data-armed="1">¿Salir? Toca otra vez</button>`
+  : `<button class="back" data-a="exit" aria-label="Salir al inicio">‹</button>`;
+const homeBtn = () => `<button class="back" data-a="go" data-v="home" aria-label="Ir al inicio">‹</button>`;
 // Two-tap buttons for things you don't want to hit by accident
 const twoTap = (action, label, cls = 'btn warn') => arm === action
   ? `<button class="${cls}" data-a="${action}" data-armed="1">¿Seguro? Toca otra vez</button>`
@@ -2474,7 +2488,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 // ---------- one phone ----------
 let R = null; // {names, imp, word, i, stage, starter, k, hint, showCat, back}
 function newRound() {
-  const n = S.names.length, names = S.names.map((_, i) => nameOf(S.names, i));
+  const names = filled(), n = names.length;
   const p = pool(S.cats);
   let fresh = p.filter(x => !S.used.includes(x.key));
   if (!fresh.length) { const keys = new Set(p.map(x => x.key)); S.used = S.used.filter(k => !keys.has(k)); fresh = p; }
@@ -2547,39 +2561,40 @@ rules() {
   <button class="btn big" data-a="go" data-v="home">¡Entendido!</button>`;
 },
 setup() {
-  const n = S.names.length, mi = maxImp(n);
+  const n = filled().length, rows = S.names.length, mi = maxImp(Math.max(n, 3));
   if (S.k > mi) S.k = mi;
   const allOn = S.cats.length === CATS.length;
   const count = pool(S.cats).length;
   return `${top(mode === 'uno' ? 'Un solo cel' : 'Cada quien su cel')}
-  <div class="box"><div class="box-head"><h2>Jugadores</h2><span class="pill">${n}</span></div>
-    <ol class="players">${S.names.map((nm, i) => `<li><span class="n">${i + 1}</span><input value="${esc(nm)}" placeholder="Jugador ${i + 1}" data-i="${i}" maxlength="18" autocomplete="off" enterkeyhint="next" aria-label="Nombre del jugador ${i + 1}"><button class="x" data-a="del" data-i="${i}" aria-label="Quitar a ${esc(nameOf(S.names, i))}" ${n <= 3 ? 'disabled' : ''}>×</button></li>`).join('')}</ol>
-    <button class="btn ghost" data-a="add" ${n >= 20 ? 'disabled' : ''}>+ Agregar jugador</button></div>
+  <div class="box"><div class="box-head"><h2>Jugadores</h2><span class="pill" id="pcount">${n}</span></div>
+    <p class="muted">Escribe un nombre por jugador. Los espacios vacíos no cuentan.</p>
+    <ol class="players">${S.names.map((nm, i) => `<li><span class="n">${i + 1}</span><input value="${esc(nm)}" placeholder="Nombre" data-i="${i}" maxlength="18" autocomplete="off" enterkeyhint="next" aria-label="Nombre del jugador ${i + 1}"><button class="x" data-a="del" data-i="${i}" aria-label="Quitar fila ${i + 1}" ${rows <= 1 ? 'disabled' : ''}>×</button></li>`).join('')}</ol>
+    <button class="btn ghost" data-a="add" ${rows >= 20 ? 'disabled' : ''}>+ Agregar jugador</button></div>
   <div class="box"><h2>Impostores</h2>
-    <div class="stepper"><button data-a="kMinus" aria-label="Menos impostores" ${S.k <= 1 ? 'disabled' : ''}>−</button><output aria-live="polite">${S.k}</output><button data-a="kPlus" aria-label="Más impostores" ${S.k >= mi ? 'disabled' : ''}>+</button></div>
-    <p class="muted">Con ${n} jugadores puede haber hasta ${mi}.</p></div>
+    <div class="stepper"><button data-a="kMinus" id="kminus" aria-label="Menos impostores" ${S.k <= 1 ? 'disabled' : ''}>−</button><output id="kval" aria-live="polite">${S.k}</output><button data-a="kPlus" id="kplus" aria-label="Más impostores" ${S.k >= mi ? 'disabled' : ''}>+</button></div>
+    <p class="muted" id="khint">${impHint(n)}</p></div>
   <div class="box"><div class="box-head"><h2>Categorías</h2><button class="link" data-a="${allOn ? 'catsNone' : 'catsAll'}">${allOn ? 'Quitar todas' : 'Todas'}</button></div>
     <div class="chips">${CATS.map(c => { const on = S.cats.includes(c.id); return `<button class="chip" data-a="cat" data-id="${c.id}" aria-pressed="${on}">${c.emoji} ${esc(c.nombre)}<small>${c.palabras.length}</small></button>`; }).join('')}</div>
     <p class="muted">${fmt(count)} palabras en juego.</p></div>
   <div class="box">
     <label class="toggle"><span>Pista para el impostor</span><input type="checkbox" data-s="hint" ${S.hint ? 'checked' : ''}></label>
     <label class="toggle"><span>Mostrar la categoría<br><small class="muted">También la ve el impostor, así que le ayuda</small></span><input type="checkbox" data-s="showCat" ${S.showCat ? 'checked' : ''}></label></div>
-  <div class="sticky"><button class="btn big" data-a="${mode === 'uno' ? 'start' : 'create'}" ${count ? '' : 'disabled'}>${mode === 'uno' ? '¡A jugar!' : 'Crear juego'}</button></div>`;
+  <div class="sticky"><button class="btn big" id="startbtn" data-a="${mode === 'uno' ? 'start' : 'create'}" ${count && n >= 3 ? '' : 'disabled'}>${startLabel(n)}</button></div>`;
 },
 pass() {
   const i = R.i, n = R.names.length, name = esc(R.names[i]);
-  if (R.stage === 'pass') return `<div class="center">
+  if (R.stage === 'pass') return `<div class="top">${exitBtn()}</div><div class="center">
     <p class="eyebrow">${R.back ? 'Volver a ver' : `Jugador ${i + 1} de ${n}`}</p>
     <h1 class="handoff">Pásale el cel a <span>${name}</span></h1>
     <button class="btn big" data-a="see">Soy ${name}, ver mi palabra</button>
     <p class="muted">Que nadie más vea la pantalla 👀</p></div>`;
-  return `<div class="center">
+  return `<div class="top">${exitBtn()}</div><div class="center">
     <p class="eyebrow">${name}</p>
     ${roleCard({word: R.word, isImp: R.imp.includes(i), k: R.k, hint: R.hint, showCat: R.showCat})}
     <button class="btn big" data-a="hide">Ya la vi, esconder</button></div>`;
 },
 play() {
-  return `<div class="top"><h1>¡A jugar!</h1></div>
+  return `<div class="top">${exitBtn()}<h1>¡A jugar!</h1></div>
   <div class="card"><p class="label">Empieza</p><p class="secret" style="color:var(--gold)">${esc(R.names[R.starter])}</p><p>y siguen hacia la derecha.</p></div>
   <div class="box"><p>Cada quien dice <b>una palabra</b> relacionada con la secreta. Después de una o dos vueltas, <b>a votar a la de tres</b>.</p>
     ${R.showCat ? `<p class="muted">Categoría: ${catById[R.word.c].emoji} ${esc(catById[R.word.c].nombre)}</p>` : ''}</div>
@@ -2594,7 +2609,7 @@ forgot() {
 },
 reveal() {
   const names = R.imp.map(i => esc(R.names[i]));
-  return `<div class="center">
+  return `<div class="top">${homeBtn()}</div><div class="center">
     <p class="eyebrow">${R.k > 1 ? 'Los impostores eran' : 'El impostor era'}</p>
     <p class="big-names">${names.join('<br>')}</p>
     <div class="card"><p class="label">La palabra era</p><p class="secret">${esc(R.word.w)}</p><p class="muted">Pista del impostor: ${esc(R.word.h)}</p></div>
@@ -2602,6 +2617,7 @@ reveal() {
   <div class="stack">
     <button class="btn big" data-a="again">Otra ronda</button>
     <button class="btn ghost" data-a="setup" data-m="uno">Cambiar jugadores o ajustes</button>
+    <button class="btn ghost" data-a="go" data-v="home">Ir al inicio</button>
   </div>`;
 },
 host() {
@@ -2625,7 +2641,7 @@ join() {
 },
 card() {
   const rd = mRound(G, G.r), me = esc(nameOf(G.p, G.seat));
-  return `<div class="round-head"><h1>Ronda ${G.r}</h1><span class="sym" aria-label="Símbolo de la ronda">${rd.sym}</span></div>
+  return `<div class="round-head"><div class="top">${homeBtn()}<h1>Ronda ${G.r}</h1></div><span class="sym" aria-label="Símbolo de la ronda">${rd.sym}</span></div>
   <p class="muted">Todos deben ver la misma ronda y el mismo símbolo. Eres <b>${me}</b>.</p>
   ${G.shown ? roleCard({word: rd.word, isImp: rd.imp.includes(G.seat), k: rd.k, hint: !!G.h, showCat: !!G.m}) + `<button class="btn" data-a="mHide">Esconder</button>`
     : `<button class="btn big" data-a="mShow" style="min-height:120px">Ver mi palabra</button>`}
@@ -2635,17 +2651,19 @@ card() {
     ${twoTap('mNext', 'Siguiente ronda', 'btn')}
     <button class="btn ghost" data-a="go" data-v="host">Invitar a alguien más</button>
     <button class="btn ghost" data-a="go" data-v="join">No soy ${me}</button>
+    <button class="btn ghost" data-a="go" data-v="home">Ir al inicio</button>
   </div>`;
 },
 mreveal() {
   const rd = mRound(G, G.r);
-  return `<div class="center">
+  return `<div class="top"><button class="back" data-a="go" data-v="card" aria-label="Volver">‹</button></div><div class="center">
     <p class="eyebrow">Ronda ${G.r} ${rd.sym} · ${rd.k > 1 ? 'Los impostores eran' : 'El impostor era'}</p>
     <p class="big-names">${rd.imp.map(i => esc(nameOf(G.p, i))).join('<br>')}</p>
     <div class="card"><p class="label">La palabra era</p><p class="secret">${esc(rd.word.w)}</p><p class="muted">Pista del impostor: ${esc(rd.word.h)}</p></div>
   </div>
   <div class="stack"><button class="btn big" data-a="mNext" data-armed="1">Siguiente ronda</button>
-    <button class="btn ghost" data-a="go" data-v="card">Volver</button></div>`;
+    <button class="btn ghost" data-a="go" data-v="card">Volver</button>
+    <button class="btn ghost" data-a="go" data-v="home">Ir al inicio</button></div>`;
 },
 };
 
@@ -2654,13 +2672,14 @@ const A = {
   go: b => go(b.dataset.v),
   setup: b => { mode = b.dataset.m; go('setup'); },
   add: () => { if (S.names.length < 20) { S.names.push(''); save(); render(); const ins = $app.querySelectorAll('ol.players input'); ins[ins.length - 1]?.focus(); } },
-  del: b => { if (S.names.length > 3) { S.names.splice(+b.dataset.i, 1); save(); render(); } },
+  del: b => { if (S.names.length > 1) { S.names.splice(+b.dataset.i, 1); save(); render(); } },
   kMinus: () => { S.k = Math.max(1, S.k - 1); save(); render(); },
-  kPlus: () => { S.k = Math.min(maxImp(S.names.length), S.k + 1); save(); render(); },
+  kPlus: () => { S.k = Math.min(maxImp(Math.max(filled().length, 3)), S.k + 1); save(); render(); },
   cat: b => { const id = b.dataset.id; S.cats = S.cats.includes(id) ? S.cats.filter(x => x !== id) : CATS.map(c => c.id).filter(x => x === id || S.cats.includes(x)); save(); render(); },
   catsAll: () => { S.cats = CATS.map(c => c.id); save(); render(); },
   catsNone: () => { S.cats = []; save(); render(); },
-  start: () => { newRound(); keepAwake(); go('pass'); },
+  start: () => { if (filled().length < 3) return; newRound(); keepAwake(); go('pass'); },
+  exit: b => { if (!b.dataset.armed) { arm = 'exit'; render(); return; } go('home'); },
   see: () => { R.stage = 'see'; render(); },
   hide: () => {
     R.stage = 'pass';
@@ -2671,8 +2690,9 @@ const A = {
   revealAll: b => { if (!b.dataset.armed) { arm = 'revealAll'; render(); return; } go('reveal'); },
   again: () => { newRound(); go('pass'); },
   create: () => {
-    const n = S.names.length;
-    G = {v: BUILD, s: Math.floor(rand() * 2 ** 32).toString(36), n, k: Math.min(S.k, maxImp(n)), c: S.cats.slice(), h: S.hint ? 1 : 0, m: S.showCat ? 1 : 0, p: S.names.map(x => x.trim()), seat: null, r: 1, shown: false};
+    const names = filled(), n = names.length;
+    if (n < 3) return;
+    G = {v: BUILD, s: Math.floor(rand() * 2 ** 32).toString(36), n, k: Math.min(S.k, maxImp(n)), c: S.cats.slice(), h: S.hint ? 1 : 0, m: S.showCat ? 1 : 0, p: names, seat: null, r: 1, shown: false};
     saveGame(); history.replaceState(null, '', gameUrl(G)); keepAwake(); go('host');
   },
   resume: () => { try { G = JSON.parse(localStorage.getItem(LSG)); G.shown = false; history.replaceState(null, '', gameUrl(G)); go(G.seat == null ? 'join' : 'card'); } catch (e) { toast('No encontré el juego'); } },
@@ -2693,7 +2713,20 @@ $app.addEventListener('click', e => {
   if (arm && b.dataset.a !== arm) { arm = null; }
   A[b.dataset.a]?.(b);
 });
-$app.addEventListener('input', e => { const t = e.target; if (t.matches('input[data-i]')) { S.names[+t.dataset.i] = t.value; save(); } });
+$app.addEventListener('input', e => {
+  const t = e.target;
+  if (!t.matches('input[data-i]')) return;
+  S.names[+t.dataset.i] = t.value; save();
+  const n = filled().length, mi = maxImp(Math.max(n, 3));
+  if (S.k > mi) S.k = mi;
+  const set = (id, f) => { const el = document.getElementById(id); if (el) f(el); };
+  set('pcount', el => { el.textContent = n; });
+  set('khint', el => { el.textContent = impHint(n); });
+  set('kval', el => { el.textContent = S.k; });
+  set('kplus', el => { el.disabled = S.k >= mi; });
+  set('kminus', el => { el.disabled = S.k <= 1; });
+  set('startbtn', el => { el.disabled = n < 3 || !pool(S.cats).length; el.textContent = startLabel(n); });
+});
 $app.addEventListener('change', e => { const t = e.target; if (t.dataset.s) { S[t.dataset.s] = t.checked; save(); } });
 $app.addEventListener('keydown', e => {
   const t = e.target;
